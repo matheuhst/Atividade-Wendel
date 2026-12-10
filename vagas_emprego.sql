@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Tempo de geração: 10/12/2026 às 20:46
+-- Tempo de geração: 10/12/2026 às 20:50
 -- Versão do servidor: 9.7.4
 -- Versão do PHP: 8.5.13
 
@@ -30,9 +30,9 @@ SET time_zone = "+00:00";
 DROP TABLE IF EXISTS `candidatos`;
 CREATE TABLE IF NOT EXISTS `candidatos` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `nome` int NOT NULL,
-  `email` int NOT NULL,
-  `telefone` int NOT NULL,
+  `nome` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `telefone` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
