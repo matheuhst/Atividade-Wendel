@@ -43,4 +43,10 @@ class Login extends BaseController
         }
         return view('cadastrar', $data);
     }
+
+    public function logout()
+    {
+        service('auth')->logout();
+        return redirect()->to('login');
+    }
 }
