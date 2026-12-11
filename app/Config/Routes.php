@@ -17,3 +17,7 @@ $routes->get('/admin/candidatos', 'Admin\Candidatos::index', ['filter' => 'auth'
 $routes->match(['get', 'post'], '/admin/candidatos/inserir', 'Admin\Candidatos::inserir', ['filter' => 'auth']);
 $routes->match(['get', 'post'], '/admin/candidatos/editar/(:num)', 'Admin\Candidatos::editar/$1', ['filter' => 'auth']);
 $routes->post('/admin/candidatos/excluir/(:num)', 'Admin\Candidatos::excluir/$1', ['filter' => 'auth']);
+$routes->get('/admin/candidaturas', 'Admin\Candidaturas::index', ['filter' => 'auth']);
+$routes->match(['get', 'post'], '/admin/candidaturas/inserir', 'Admin\Candidaturas::inserir', ['filter' => 'auth']);
+$routes->match(['get', 'post'], '/admin/candidaturas/editar/(:num)', 'Admin\Candidaturas::editar/$1', ['filter' => 'auth']);
+$routes->post('/admin/candidaturas/excluir/(:num)', 'Admin\Candidaturas::excluir/$1', ['filter' => 'auth']);
