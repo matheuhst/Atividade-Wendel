@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f5cce40800fa5dae1504b9364f585e6a",
+    "content-hash": "636caad052df51e9d636356e4d1cd475",
     "packages": [
         {
             "name": "codeigniter4/framework",
@@ -196,6 +196,58 @@
             },
             "time": "2024-09-11T13:17:53+00:00",
             "published-time": "2024-09-11T13:21:14+00:00"
+        },
+        {
+            "name": "rafaelwendel/ci4auth",
+            "version": "0.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/rafaelwendel/CI4Auth.git",
+                "reference": "5f9772114cb0c3e7002b7d0970a33e806871a833"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/rafaelwendel/CI4Auth/zipball/5f9772114cb0c3e7002b7d0970a33e806871a833",
+                "reference": "5f9772114cb0c3e7002b7d0970a33e806871a833",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.0"
+            },
+            "require-dev": {
+                "codeigniter4/framework": "^4.1"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "CI4Auth\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Rafael Wendel Pinheiro",
+                    "email": "rafaelwendel@hotmail.com"
+                }
+            ],
+            "description": "Basic Auth lib for managing authentication and authorization in the CodeIgniter 4 framework.",
+            "homepage": "https://github.com/rafaelwendel/CI4Auth",
+            "keywords": [
+                "Authentication",
+                "auth",
+                "authorization",
+                "codeigniter4",
+                "php"
+            ],
+            "support": {
+                "issues": "https://github.com/rafaelwendel/CI4Auth/issues",
+                "source": "https://github.com/rafaelwendel/CI4Auth/tree/0.0.1"
+            },
+            "time": "2026-06-13T01:36:40+00:00",
+            "published-time": "2026-06-13T01:41:36+00:00"
         }
     ],
     "packages-dev": [

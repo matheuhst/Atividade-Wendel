@@ -4,3 +4,12 @@ use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
 $routes->get('/', 'Home::index');
+
+$routes->match(['get', 'post'], '/cadastrar', 'Login::cadastrar');
+$routes->match(['get', 'post'], '/login', 'Login::index');
+$routes->get('/logout', 'Login::logout');
+$routes->get('/admin', 'Admin\Home::index', ['filter' => 'auth']);
+$routes->get('/admin/empresas', 'Admin\Empresas::index', ['filter' => 'auth']);
+$routes->match(['get', 'post'], '/admin/empresas/inserir', 'Admin\Empresas::inserir', ['filter' => 'auth']);
+$routes->match(['get', 'post'], '/admin/empresas/editar/(:num)', 'Admin\Empresas::editar/$1', ['filter' => 'auth']);
+$routes->post('/admin/empresas/excluir/(:num)', 'Admin\Empresas::excluir/$1', ['filter' => 'auth']);
