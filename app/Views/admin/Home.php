@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página Inicial</title>
-    <link rel="stylesheet" href="style.css">
+    <title>CLTinder</title>
+    <link rel="stylesheet" href="<?php echo base_url('style.css') ?>">
 </head>
 <body>
     <header class="app-header">
         <div class="app-header-content">
-            <span class="app-brand">Sistema Exemplo</span>
+            <span class="app-brand">CLTinder</span>
             <nav class="app-nav">
                 <span class="user-greeting">Olá, <strong><?php echo service('session')->get('nome') ?></strong></span>
                 <a href="<?php echo base_url('logout') ?>" class="btn btn-outline">Sair</a>
@@ -20,14 +20,20 @@
     <main class="app-main">
         <section class="dashboard-card">
             <span class="status-badge">Autenticado</span>
-            <h1>Bem-vindo à página inicial!</h1>
-            <p>
-                Esta é uma página simples de exemplo exibida após a autenticação do usuário.
-            </p>
 
-            <ul class="info-list">
-                <li><strong>Nome:</strong> Nome do Usuário</li>
-                <li><strong>Usuário:</strong> usuario.exemplo</li>
+            <h1>Painel Administrativo</h1>
+
+            <p>Gerenciamento de anúncios de vagas de emprego.</p>
+
+            <hr>
+
+            <h2>Menu</h2>
+
+            <ul>
+                <li><a href="<?php echo base_url('admin/empresas') ?>">Empresas</a></li>
+                <li><a href="<?php echo base_url('admin/candidatos') ?>">Candidatos</a></li>
+                <li><a href="<?php echo base_url('admin/candidaturas') ?>">Candidaturas</a></li>
+                <li>Vagas</li>
             </ul>
         </section>
     </main>
