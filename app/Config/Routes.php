@@ -13,3 +13,7 @@ $routes->get('/admin/empresas', 'Admin\Empresas::index', ['filter' => 'auth']);
 $routes->match(['get', 'post'], '/admin/empresas/inserir', 'Admin\Empresas::inserir', ['filter' => 'auth']);
 $routes->match(['get', 'post'], '/admin/empresas/editar/(:num)', 'Admin\Empresas::editar/$1', ['filter' => 'auth']);
 $routes->post('/admin/empresas/excluir/(:num)', 'Admin\Empresas::excluir/$1', ['filter' => 'auth']);
+$routes->get('/admin/candidatos', 'Admin\Candidatos::index', ['filter' => 'auth']);
+$routes->match(['get', 'post'], '/admin/candidatos/inserir', 'Admin\Candidatos::inserir', ['filter' => 'auth']);
+$routes->match(['get', 'post'], '/admin/candidatos/editar/(:num)', 'Admin\Candidatos::editar/$1', ['filter' => 'auth']);
+$routes->post('/admin/candidatos/excluir/(:num)', 'Admin\Candidatos::excluir/$1', ['filter' => 'auth']);
