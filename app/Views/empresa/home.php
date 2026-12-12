@@ -13,7 +13,11 @@
 
     <ul>
         <li>Gerenciar vagas</li>
-        <li>Gerenciar candidaturas</li>
+        <li>
+            <a href="<?php echo base_url('empresa/candidaturas') ?>">
+                Gerenciar candidaturas
+            </a>
+        </li>
     </ul>
     <a href="<?php echo base_url('logout') ?>">Sair</a>
 

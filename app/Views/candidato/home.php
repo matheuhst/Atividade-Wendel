@@ -19,7 +19,11 @@
 
         <ul>
             <li>Vagas disponíveis</li>
-            <li>Minhas candidaturas</li>
+            <li>
+                <a href="<?php echo base_url('candidato/candidaturas') ?>">
+                    Minhas candidaturas
+                </a>
+            </li>
         </ul>
 
     <?php } else { ?>

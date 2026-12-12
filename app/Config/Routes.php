@@ -23,3 +23,6 @@ $routes->match(['get', 'post'], '/admin/candidaturas/editar/(:num)', 'Admin\Cand
 $routes->post('/admin/candidaturas/excluir/(:num)', 'Admin\Candidaturas::excluir/$1', ['filter' => 'auth:admin']);
 $routes->get('/empresa', 'Empresa\Home::index', ['filter' => 'auth:empresa']);
 $routes->get('/candidato', 'Candidato\Home::index', ['filter' => 'auth:candidato']);
+$routes->get('/candidato/candidaturas', 'Candidato\Candidaturas::index', ['filter' => 'auth:candidato']);
+$routes->get('/empresa/candidaturas', 'Empresa\Candidaturas::index', ['filter' => 'auth:empresa']);
+$routes->post('/candidato/candidaturas/solicitar/(:num)', 'Candidato\Candidaturas::solicitar/$1', ['filter' => ['auth:candidato', 'csrf']]);

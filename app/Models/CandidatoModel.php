@@ -12,7 +12,7 @@ class CandidatoModel extends Model
     protected $returnType       = 'object';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['nome', 'email', 'telefone'];
+    protected $allowedFields    = ['nome', 'email', 'telefone', 'id_usuario'];
 
     protected $useTimestamps = false;
 
