@@ -49,6 +49,7 @@ class Login extends BaseController
         if ($this->request->is('post')) {
 
             $usuarioModel = model('UsuarioModel');
+            $candidatoModel = model('CandidatoModel');
 
             $dadosUsuario = [
                 'nome' => $this->request->getPost('nome'),
@@ -57,10 +58,34 @@ class Login extends BaseController
                 'tipo' => 'candidato'
             ];
 
-            if ($usuarioModel->insert($dadosUsuario)) {
-                $data['msg'] = 'Usuário cadastrado com sucesso!';
+            $db = \Config\Database::connect();
+            $db->transBegin();
+
+            $idUsuario = $usuarioModel->insert($dadosUsuario);
+
+            if ($idUsuario) {
+
+                $dadosCandidato = [
+                    'nome' => $this->request->getPost('nome'),
+                    'email' => $this->request->getPost('email'),
+                    'telefone' => $this->request->getPost('telefone'),
+                    'id_usuario' => $idUsuario
+                ];
+
+                if ($candidatoModel->insert($dadosCandidato)
+                    && $db->transStatus()) {
+
+                    $db->transCommit();
+                    $data['msg'] = 'Candidato cadastrado com sucesso!';
+
+                } else {
+                    $db->transRollback();
+                    $data['msg'] = 'Erro ao cadastrar candidato.';
+                }
+
             } else {
-                $data['msg'] = 'Erro ao cadastrar usuário.';
+                $db->transRollback();
+                $data['msg'] = 'Erro ao cadastrar usuario.';
             }
         }
 

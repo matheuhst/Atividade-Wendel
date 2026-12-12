@@ -29,6 +29,16 @@
                 >
             </div>
 
+            <p>
+                <label>E-mail</label>
+                <input type="email" name="email" required>
+            </p>
+
+            <p>
+                <label>Telefone</label>
+                <input type="text" name="telefone" required>
+            </p>
+
             <div class="form-group">
                 <label for="usuario">Usuário</label>
                 <input
