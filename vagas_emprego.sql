@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Tempo de geração: 10/12/2026 às 20:50
+-- Tempo de geração: 12/12/2026 às 08:18
 -- Versão do servidor: 9.7.4
 -- Versão do PHP: 8.5.13
 
@@ -33,9 +33,18 @@ CREATE TABLE IF NOT EXISTS `candidatos` (
   `nome` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
   `email` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
   `telefone` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `id_usuario` int DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  UNIQUE KEY `email` (`email`),
+  UNIQUE KEY `id_usuario` (`id_usuario`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Despejando dados para a tabela `candidatos`
+--
+
+INSERT INTO `candidatos` (`id`, `nome`, `email`, `telefone`, `id_usuario`) VALUES
+(1, 'Matheus', 'matheus@gmail.com', '19988765433', NULL);
 
 -- --------------------------------------------------------
 
@@ -68,9 +77,18 @@ CREATE TABLE IF NOT EXISTS `empresas` (
   `cnpj` varchar(18) COLLATE utf8mb4_unicode_ci NOT NULL,
   `email` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
   `cidade` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `id_usuario` int DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `cnpj` (`cnpj`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  UNIQUE KEY `cnpj` (`cnpj`),
+  UNIQUE KEY `id_usuario` (`id_usuario`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Despejando dados para a tabela `empresas`
+--
+
+INSERT INTO `empresas` (`id`, `nome`, `cnpj`, `email`, `cidade`, `id_usuario`) VALUES
+(1, 'Doowon', '00.000.000/0000-00', 'teste@teste.exemplo', 'Piracicaba', NULL);
 
 -- --------------------------------------------------------
 
@@ -84,9 +102,17 @@ CREATE TABLE IF NOT EXISTS `usuarios` (
   `nome` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
   `usuario` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
   `senha` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tipo` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `usuario` (`usuario`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Despejando dados para a tabela `usuarios`
+--
+
+INSERT INTO `usuarios` (`id`, `nome`, `usuario`, `senha`, `tipo`) VALUES
+(1, 'Administrador', 'admin', '$2y$10$7VrelISYuKyjovzlC83InuTLdCV/MN5kAi68vhWAoBSENjzlzpGAm', 'admin');
 
 -- --------------------------------------------------------
 
@@ -111,11 +137,23 @@ CREATE TABLE IF NOT EXISTS `vagas` (
 --
 
 --
+-- Restrições para tabelas `candidatos`
+--
+ALTER TABLE `candidatos`
+  ADD CONSTRAINT `fk_candidatos_usuarios` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+--
 -- Restrições para tabelas `candidaturas`
 --
 ALTER TABLE `candidaturas`
   ADD CONSTRAINT `	fk_candidaturas_candidatos` FOREIGN KEY (`id_candidato`) REFERENCES `candidatos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_candidaturas_vagas` FOREIGN KEY (`id_vaga`) REFERENCES `vagas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+--
+-- Restrições para tabelas `empresas`
+--
+ALTER TABLE `empresas`
+  ADD CONSTRAINT `fk_empresas_usuarios` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 --
 -- Restrições para tabelas `vagas`

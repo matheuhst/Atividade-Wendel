@@ -1,69 +1,167 @@
-# CodeIgniter 4 Application Starter
+# CLTinder - Sistema de Vagas de Emprego
 
-## What is CodeIgniter?
+# ACESSAR O PAINEL ADMINISTRATIVO: 
+usuário: admin // senha: admin
+Como está mostrado mais abaixo.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## Sobre o projeto
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+Sistema web desenvolvido em PHP utilizando o framework
+CodeIgniter 4, com o objetivo de permitir a publicação
+de vagas de emprego e o gerenciamento de candidaturas.
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## Tecnologias utilizadas
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+- PHP
+- CodeIgniter 4
+- MySQL
+- HTML
+- CSS
+- Composer
+- CI4Auth
+- WampServer
 
-## Installation & updates
+## Banco de dados
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+Nome do banco: vagas_emprego
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+O banco de dados possui cinco tabelas:
 
-## Setup
+- usuarios
+- empresas
+- candidatos
+- vagas
+- candidaturas
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+## Perfis de acesso
 
-## Important Change with index.php
+### Administrador
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+- Gerenciar o cadastro de empresas.
+- Criar contas de acesso para empresas.
+- Gerenciar o cadastro de candidatos.
+- Consultar candidaturas.
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+### Empresa
 
-**Please** read the user guide for a better explanation of how CI4 works!
+- Visualizar seus dados cadastrais.
+- Publicar e gerenciar suas próprias vagas.
+- Consultar candidaturas recebidas.
+- Aprovar ou rejeitar candidaturas.
 
-## Repository Management
+### Candidato
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+- Realizar seu próprio cadastro.
+- Visualizar seus dados cadastrais.
+- Consultar vagas disponíveis.
+- Solicitar candidaturas.
+- Acompanhar o status de suas candidaturas.
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+## Configuração do projeto
 
-## Server Requirements
+1. Clonar o repositório.
+2. Abrir o projeto no VS Code.
+3. Instalar as dependências utilizando:
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+```bash
+composer install
+```
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+4. Criar o banco de dados vagas_emprego no phpMyAdmin.
+5. Importar o arquivo vagas_emprego.sql.
+6. Criar o arquivo .env com base no arquivo env.
+7. Configurar a conexão com o banco de dados.
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+Exemplo de configuração do arquivo .env:
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+```ini
+CI_ENVIRONMENT = development
+app.baseURL = 'http://localhost:8080/'
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+database.default.hostname = localhost
+database.default.database = vagas_emprego
+database.default.username = root
+database.default.password =
+database.default.DBDriver = MySQLi
+database.default.DBPrefix =
+database.default.port = 3306
+```
+
+A configuração acima considera uma instalação local
+do WampServer com suas credenciais padrão.
+
+## Cadastro inicial do administrador
+
+Para o primeiro acesso, é necessário cadastrar um
+administrador na tabela usuarios pelo phpMyAdmin.
+
+Primeiramente, gerar o hash da senha utilizando o
+seguinte comando no terminal Git Bash:
+
+```bash
+php -r 'echo password_hash("SuaSenhaLocal123", PASSWORD_DEFAULT), PHP_EOL;'
+```
+
+A senha apresentada é apenas um exemplo para testes
+locais e pode ser substituída.
+
+Depois, inserir um registro na tabela usuarios:
+
+| Campo | Valor |
+|-------|-------|
+| id | Automático |
+| nome | Administrador |
+| usuario | admin |
+| senha | Hash gerado pelo PHP |
+| tipo | admin |
+
+Não é necessário vincular o administrador a nenhuma
+empresa ou candidato.
+
+## Executar o projeto
+
+Na raiz do projeto, executar:
+
+```bash
+php spark serve
+```
+
+Endereço do sistema:
+
+http://localhost:8080/
+
+Endereço de login:
+
+http://localhost:8080/login
+
+### Acesso administrativo
+
+Usuário: admin
+
+Senha: admin
+
+As contas de empresas são criadas pelo administrador.
+As contas de candidatos são criadas pelo formulário
+público de cadastro.
+
+## Validações e controle de acesso
+
+- Armazenamento de senhas utilizando hash.
+- Controle de acesso por perfil de usuário.
+- Proteção das rotas administrativas.
+- Relacionamento entre usuários, empresas e candidatos.
+- Restrição de candidaturas duplicadas.
+- Consulta de candidaturas conforme o usuário autenticado.
+- Proteção dos vínculos cadastrais durante edição e exclusão.
+
+## Situação do desenvolvimento
+
+Autenticação, cadastros, relacionamentos e painéis
+implementados.
+
+O módulo de candidaturas está desenvolvido, aguardando
+os testes completos de integração.
+
+O módulo de vagas encontra-se em desenvolvimento e
+será integrado posteriormente.
+
