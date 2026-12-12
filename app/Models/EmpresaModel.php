@@ -12,7 +12,7 @@ class EmpresaModel extends Model
     protected $returnType       = 'object';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['nome', 'cnpj', 'email', 'cidade'];
+    protected $allowedFields = ['nome', 'cnpj', 'email', 'cidade', 'id_usuario'];
 
     protected $useTimestamps = false;
 

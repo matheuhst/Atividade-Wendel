@@ -33,6 +33,19 @@
             value="<?php echo $empresa->cidade ?? '' ?>" required>
         <br><br>
 
+        <?php if (empty($empresa->id)) { ?>
+
+        <h2>Dados de acesso</h2>
+        <p>
+            <label>Usuário</label>
+            <input type="text" name="usuario" required>
+        </p>
+        <p>
+            <label>Senha</label>
+            <input type="password" name="senha" required>
+        </p>
+        <?php } ?>
+
         <button type="submit">Salvar</button>
     </form>
     <br>
