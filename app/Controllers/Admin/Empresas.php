@@ -71,10 +71,20 @@ class Empresas extends BaseController
         $dados['empresa'] = $empresaModel->find($id);
         $dados['msg'] = '';
 
-        if($this->request->is('post')) {
-            $dadosEmpresa = $this->request->getPost();
+        if (!$dados['empresa']) {
+            return redirect()->to('admin/empresas');
+        }
 
-            if($empresaModel->update($id, $dadosEmpresa)) {
+        if ($this->request->is('post')) {
+
+            $dadosEmpresa = [
+                'nome' => $this->request->getPost('nome'),
+                'cnpj' => $this->request->getPost('cnpj'),
+                'email' => $this->request->getPost('email'),
+                'cidade' => $this->request->getPost('cidade')
+            ];
+
+            if ($empresaModel->update($id, $dadosEmpresa)) {
                 return redirect()->to('admin/empresas');
             } else {
                 $dados['msg'] = "Erro ao editar empresa";
@@ -87,6 +97,17 @@ class Empresas extends BaseController
     public function excluir($id)
     {
         $empresaModel = model('EmpresaModel');
+        $empresa = $empresaModel->find($id);
+
+        if (!$empresa) {
+            return redirect()->to('admin/empresas');
+        }
+
+        if (!empty($empresa->id_usuario)) {
+            return redirect()->to('admin/empresas')
+                ->with('msg', 'Esta empresa possui uma conta vinculada e não pode ser excluída.');
+        }
+
         $empresaModel->delete($id);
 
         return redirect()->to('admin/empresas');

@@ -16,6 +16,13 @@ class UsuarioModel extends Model
 
     protected $beforeInsert = ['hashSenha'];
 
+    protected $validationRules = [
+        'nome' => 'required|min_length[3]',
+        'usuario' => 'required|min_length[3]',
+        'senha' => 'required|min_length[8]',
+        'tipo' => 'required'
+    ];
+
     protected function hashSenha(array $data)
     {
         $data['data']['senha'] = password_hash(

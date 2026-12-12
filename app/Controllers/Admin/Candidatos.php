@@ -36,10 +36,19 @@ class Candidatos extends BaseController
         $dados['candidato'] = $candidatoModel->find($id);
         $dados['msg'] = '';
 
-        if($this->request->is('post')) {
-            $dadosCandidato = $this->request->getPost();
+        if (!$dados['candidato']) {
+            return redirect()->to('admin/candidatos');
+        }
 
-            if($candidatoModel->update($id, $dadosCandidato)) {
+        if ($this->request->is('post')) {
+
+            $dadosCandidato = [
+                'nome' => $this->request->getPost('nome'),
+                'email' => $this->request->getPost('email'),
+                'telefone' => $this->request->getPost('telefone')
+            ];
+
+            if ($candidatoModel->update($id, $dadosCandidato)) {
                 return redirect()->to('admin/candidatos');
             } else {
                 $dados['msg'] = "Erro ao editar candidato";
@@ -52,6 +61,17 @@ class Candidatos extends BaseController
     public function excluir($id)
     {
         $candidatoModel = model('CandidatoModel');
+        $candidato = $candidatoModel->find($id);
+
+        if (!$candidato) {
+            return redirect()->to('admin/candidatos');
+        }
+
+        if (!empty($candidato->id_usuario)) {
+            return redirect()->to('admin/candidatos')
+                ->with('msg', 'Este candidato possui uma conta vinculada e não pode ser excluído.');
+        }
+
         $candidatoModel->delete($id);
 
         return redirect()->to('admin/candidatos');

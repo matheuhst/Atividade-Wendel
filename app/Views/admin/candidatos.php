@@ -9,6 +9,12 @@
 
     <h1>Candidatos Cadastrados</h1>
 
+    <?php if (service('session')->getFlashdata('msg')) { ?>
+        <p>
+            <?php echo esc(service('session')->getFlashdata('msg')) ?>
+        </p>
+    <?php } ?>  
+
     <a href="<?php echo base_url('admin') ?>">Voltar ao painel</a>
     <br><br>
 
