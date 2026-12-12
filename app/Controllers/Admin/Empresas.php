@@ -16,15 +16,49 @@ class Empresas extends BaseController
     public function inserir()
     {
         $dados['msg'] = "";
+        $dados['empresa'] = null;
 
-        if($this->request->is('post')) {
+        if ($this->request->is('post')) {
+
             $empresaModel = model('EmpresaModel');
-            $dadosEmpresa = $this->request->getPost();
+            $usuarioModel = model('UsuarioModel');
 
-            if($empresaModel->insert($dadosEmpresa)) {
-                return redirect()->to('admin/empresas');
+            $dadosUsuario = [
+                'nome' => $this->request->getPost('nome'),
+                'usuario' => $this->request->getPost('usuario'),
+                'senha' => $this->request->getPost('senha'),
+                'tipo' => 'empresa'
+            ];
+
+            $db = \Config\Database::connect();
+            $db->transBegin();
+
+            $idUsuario = $usuarioModel->insert($dadosUsuario);
+
+            if ($idUsuario) {
+
+                $dadosEmpresa = [
+                    'nome' => $this->request->getPost('nome'),
+                    'cnpj' => $this->request->getPost('cnpj'),
+                    'email' => $this->request->getPost('email'),
+                    'cidade' => $this->request->getPost('cidade'),
+                    'id_usuario' => $idUsuario
+                ];
+
+                if ($empresaModel->insert($dadosEmpresa)
+                    && $db->transStatus()
+                    && $db->transCommit()) {
+
+                    return redirect()->to('admin/empresas');
+
+                } else {
+                    $db->transRollback();
+                    $dados['msg'] = 'Erro ao cadastrar empresa.';
+                }
+
             } else {
-                $dados['msg'] = "Erro ao salvar empresa";
+                $db->transRollback();
+                $dados['msg'] = 'Erro ao cadastrar usuario.';
             }
         }
 

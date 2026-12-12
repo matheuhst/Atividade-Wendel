@@ -9,14 +9,24 @@
 
     <h1>Painel do Candidato</h1>
 
-    <p>Olá, <?php echo esc(service('session')->get('nome')) ?>!</p>
+    <?php if ($candidato) { ?>
 
-    <h2>Menu</h2>
+        <p>Nome: <?php echo esc($candidato->nome) ?></p>
+        <p>E-mail: <?php echo esc($candidato->email) ?></p>
+        <p>Telefone: <?php echo esc($candidato->telefone) ?></p>
 
-    <ul>
-        <li>Vagas disponíveis</li>
-        <li>Minhas candidaturas</li>
-    </ul>
+        <h2>Menu</h2>
+
+        <ul>
+            <li>Vagas disponíveis</li>
+            <li>Minhas candidaturas</li>
+        </ul>
+
+    <?php } else { ?>
+
+        <p>Nenhum candidato vinculado a este usuario.</p>
+
+    <?php } ?>
 
     <a href="<?php echo base_url('logout') ?>">Sair</a>
 
