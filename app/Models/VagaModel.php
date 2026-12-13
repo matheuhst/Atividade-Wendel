@@ -17,10 +17,10 @@ class VagaModel extends Model
     protected $useTimestamps = false;
 
     protected $validationRules = [
-        'id_empresa'   => 'required|integer',
-        'titulo'   => 'required|min_length[5]|max_length[150]',
+        'id_empresa' => 'permit_empty|integer',
+        'titulo'     => 'required|min_length[5]|max_length[150]',
         'descricao'  => 'required',
-        'salario' => 'decimal',
-        'status' => 'required'
-    ];
+        'salario'    => 'decimal',
+        'status'     => 'required'
+];
 }
