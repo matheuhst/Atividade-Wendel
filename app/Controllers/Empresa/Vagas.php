@@ -17,20 +17,20 @@ class Vagas extends BaseController{
 
     public function mostra_somente_vagas_da_empresa_cadastrada()
     {
-        $empresa = $this->empresaLogada();
+        $empresa = $this->empresa_atualmente_logada();
 
         if (!$empresa){
             return redirect()->to('empresa');
         }
         $vagaModel = model('VagaModel');
-        $dados['vaga'] = $vagaModel
+        $dados['vagas'] = $vagaModel
             ->where('id_empresa', $empresa->id)
             ->findAll();
         return view('empresa/vagas', $dados);
     }
 
     public function formDaVaga_e_publicacaoDaVaga(){
-        $empresa = $this->empresaLogada();
+        $empresa = $this->empresa_atualmente_logada();
         if(!$empresa){
             return redirect()->to('empresa');
         }
@@ -43,10 +43,10 @@ class Vagas extends BaseController{
                 'id_empresa' => $empresa->id,
                 'titulo' => $this->request->getPost('titulo'),
                 'descricao' => $this->request->getPost('descricao'),
-                'descricao' => 'Aberta'
+                'status' => 'Aberta'
             ];
             $salario = $this->request->getPost('salario');
-            if($salario !== null && salario !== ''){
+            if ($salario !== null && $salario !== '') {
                 $dadosDaVaga['salario'] = $salario;
             }
             $vagaModel = model('VagaModel');
@@ -67,10 +67,10 @@ class Vagas extends BaseController{
         if(!$empresa){
             return redirect()->to('empresa');
         }
-        $vagaModel = model('VagaMOdel');
+        $vagaModel = model('VagaModel');
         $vaga = $vagaModel
             ->where('id', $id)
-            ->where('id_ekpresa', $empresa->id)
+            ->where('id_empresa', $empresa->id)
             ->first();
         if(!$vaga){
             return redirect()->to('empresa/vagas')
@@ -89,7 +89,7 @@ class Vagas extends BaseController{
             if ($salario !== null && $salario !== '') {
                 $dadosDaVaga['salario'] = $salario;
             }
-            if ($vagaModel->update($id, $dadosVaga)) {
+            if ($vagaModel->update($id, $dadosDaVaga)) {
                 return redirect()->to('empresa/vagas')
                     ->with('msg', 'Pronto zé, atualizou');
             }
@@ -108,7 +108,7 @@ class Vagas extends BaseController{
         $vagaModel = model('VagaModel');
         $vaga = $vagaModel
             ->where('id', $id)
-            ->where('id_empresa', $empres->id)
+            ->where('id_empresa', $empresa->id)
             ->first();
         if(!$vaga) {
             return redirect()->to('empresa/vagas')
