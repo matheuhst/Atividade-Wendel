@@ -26,3 +26,4 @@ $routes->get('/candidato', 'Candidato\Home::index', ['filter' => 'auth:candidato
 $routes->get('/candidato/candidaturas', 'Candidato\Candidaturas::index', ['filter' => 'auth:candidato']);
 $routes->get('/empresa/candidaturas', 'Empresa\Candidaturas::index', ['filter' => 'auth:empresa']);
 $routes->post('/candidato/candidaturas/solicitar/(:num)', 'Candidato\Candidaturas::solicitar/$1', ['filter' => ['auth:candidato', 'csrf']]);
+$routes->get('/empresa/vagas','Empresa\Vagas::mostra_somente_vagas_da_empresa_cadastrada', ['filter' => 'auth:empresa']);
