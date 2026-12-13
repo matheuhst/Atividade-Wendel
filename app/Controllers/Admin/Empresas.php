@@ -97,19 +97,70 @@ class Empresas extends BaseController
     public function excluir($id)
     {
         $empresaModel = model('EmpresaModel');
+        $usuarioModel = model('UsuarioModel');
+        $db = \Config\Database::connect();
+
         $empresa = $empresaModel->find($id);
 
         if (!$empresa) {
-            return redirect()->to('admin/empresas');
-        }
-
-        if (!empty($empresa->id_usuario)) {
             return redirect()->to('admin/empresas')
-                ->with('msg', 'Esta empresa possui uma conta vinculada e não pode ser excluída.');
+                ->with('msg', 'Empresa não encontrada.');
         }
 
-        $empresaModel->delete($id);
+        $idUsuario = $empresa->id_usuario;
 
-        return redirect()->to('admin/empresas');
+        if (!$db->transBegin()) {
+            return redirect()->to('admin/empresas')
+                ->with('msg', 'Não foi possível iniciar a exclusão.');
+        }
+
+        $vagas = $db->table('vagas')
+            ->select('id')
+            ->where('id_empresa', $id)
+            ->get()
+            ->getResultArray();
+
+        $idsVagas = array_column($vagas, 'id');
+        $ok = true;
+
+        if (!empty($idsVagas)) {
+            $ok = $db->table('candidaturas')
+                ->whereIn('id_vaga', $idsVagas)
+                ->update(['status' => 'Rejeitada']);
+        }
+
+        if ($ok) {
+            $ok = $db->table('vagas')
+                ->where('id_empresa', $id)
+                ->update([
+                    'status' => 'Fechada',
+                    'id_empresa' => null
+                ]);
+        }
+
+        if ($ok) {
+            $ok = $empresaModel->delete($id);
+        }
+
+        if ($ok && !empty($idUsuario)) {
+            $ok = $usuarioModel->delete($idUsuario);
+        }
+
+        if (!$ok || !$db->transStatus()) {
+            $db->transRollback();
+
+            return redirect()->to('admin/empresas')
+                ->with('msg', 'Não foi possível excluir a empresa; nenhuma alteração foi confirmada.');
+        }
+
+        if (!$db->transCommit()) {
+            $db->transRollback();
+
+            return redirect()->to('admin/empresas')
+                ->with('msg', 'Não foi possível confirmar a exclusão.');
+        }
+
+        return redirect()->to('admin/empresas')
+            ->with('msg', 'Empresa excluída; vagas fechadas e candidaturas rejeitadas.');
     }
 }
