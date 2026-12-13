@@ -18,7 +18,11 @@
         <h2>Menu</h2>
 
         <ul>
-            <li>Vagas disponíveis</li>
+            <li>
+                <a href="<?php echo base_url('/') ?>">
+                    Vagas Disponíveis
+                </a>
+            </li>
             <li>
                 <a href="<?php echo base_url('candidato/candidaturas') ?>">
                     Minhas candidaturas
