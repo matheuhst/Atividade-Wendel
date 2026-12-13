@@ -1,22 +1,356 @@
+:root {
+    --cor-cinza-esverdeado: #757D6F;
+    --cor-vinho: #6D0808;
+    --cor-verde: #689D4B;
+    --cor-pedra: #A8A492;
+
+    --cor-fundo: #F6F5F1;
+    --cor-cartao: #FFFFFF;
+    --cor-texto: #282923;
+    --cor-texto-suave: #65665F;
+    --cor-borda: #E2E0D8;
+    --cor-verde-escuro: #426132;
+    --cor-vinho-escuro: #570606;
+    --cor-verde-claro: #EAF1E5;
+    --espacamento-lateral: clamp(16px, 4vw, 48px);
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f2f2f2;
-    margin: 20px;
+    margin: 0;
+    padding: 32px var(--espacamento-lateral);
+    color: var(--cor-texto);
+    background: var(--cor-fundo);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--cor-vinho);
+    line-height: 1.25;
 }
 
 h1 {
-    color: darkblue;
+    margin: 0 0 20px;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
 }
 
-input {
-    padding: 5px;
-    margin-bottom: 10px;
+h2 {
+    margin: 24px 0 12px;
+    font-size: 1.4rem;
 }
 
-button {
-    padding: 5px 15px;
+p {
+    margin: 0 0 16px;
 }
 
 a {
-    color: blue;
+    color: var(--cor-vinho);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--cor-vinho-escuro);
+    text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--cor-verde);
+    outline-offset: 2px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--cor-pedra);
+    border-radius: 8px;
+    color: var(--cor-texto);
+    background: var(--cor-cartao);
+    font: inherit;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--cor-verde-escuro);
+}
+
+form {
+    margin: 0;
+}
+
+form .form-group {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+body > form {
+    max-width: 640px;
+}
+
+button,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 9px 16px;
+    border: 1px solid var(--cor-vinho);
+    border-radius: 8px;
+    color: #FFFFFF;
+    background: var(--cor-vinho);
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+button:hover,
+.btn:hover {
+    color: #FFFFFF;
+    background: var(--cor-vinho-escuro);
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+button[value="Aprovada"] {
+    border-color: var(--cor-verde-escuro);
+    background: var(--cor-verde-escuro);
+}
+
+button[value="Aprovada"]:hover {
+    background: #355126;
+}
+
+button[value="Rejeitada"] {
+    border-color: var(--cor-vinho);
+    background: var(--cor-vinho);
+}
+
+table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+    background: var(--cor-cartao);
+}
+
+th,
+td {
+    padding: 12px 14px;
+    border: 1px solid var(--cor-borda);
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    color: #FFFFFF;
+    background: var(--cor-vinho);
+    font-weight: 700;
+}
+
+tbody tr:hover {
+    background: #F8F7F3;
+}
+
+td form {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+article {
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 22px;
+    border: 1px solid var(--cor-borda);
+    border-left: 5px solid var(--cor-verde);
+    border-radius: 12px;
+    background: var(--cor-cartao);
+    box-shadow: 0 4px 14px rgb(40 41 35 / 6%);
+}
+
+article h2 {
+    margin-top: 0;
+}
+
+hr {
+    max-width: 850px;
+    margin: 20px auto;
+    border: 0;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.auth-page {
+    display: grid;
+    min-height: 100vh;
+    padding: 24px;
+    place-items: center;
+}
+
+.auth-card {
+    width: min(100%, 460px);
+    padding: clamp(24px, 5vw, 40px);
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+    background: var(--cor-cartao);
+    box-shadow: 0 12px 36px rgb(40 41 35 / 10%);
+}
+
+.auth-header {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.auth-header h1 {
+    margin-bottom: 8px;
+}
+
+.auth-header p,
+.auth-footer {
+    color: var(--cor-texto-suave);
+}
+
+.auth-footer {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--cor-borda);
+    text-align: center;
+}
+
+.alert {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-radius: 8px;
+}
+
+.alert-error {
+    border: 1px solid #D9A5A5;
+    color: var(--cor-vinho);
+    background: #F9EEEE;
+}
+
+.app-header {
+    margin: -32px calc(-1 * var(--espacamento-lateral)) 32px;
+    padding: 16px var(--espacamento-lateral);
+    color: #FFFFFF;
+    background: var(--cor-vinho);
+}
+
+.app-header-content {
+    display: flex;
+    max-width: 1160px;
+    margin: 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.app-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.app-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.user-greeting {
+    color: #FFFFFF;
+}
+
+.btn-outline {
+    border-color: rgb(255 255 255 / 70%);
+    color: #FFFFFF;
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: rgb(255 255 255 / 14%);
+}
+
+.app-main {
+    max-width: 1160px;
+    margin: 0 auto;
+}
+
+.dashboard-card {
+    padding: clamp(22px, 4vw, 36px);
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+    background: var(--cor-cartao);
+    box-shadow: 0 6px 20px rgb(40 41 35 / 6%);
+}
+
+.status-badge {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 10px;
+    border: 1px solid var(--cor-cinza-esverdeado);
+    border-radius: 999px;
+    color: var(--cor-verde-escuro);
+    background: var(--cor-verde-claro);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding-top: 22px;
+        padding-bottom: 22px;
+    }
+
+    .app-header {
+        margin-top: -22px;
+    }
+
+    .app-header-content,
+    .app-nav {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    th,
+    td {
+        padding: 9px;
+        font-size: 0.9rem;
+    }
+
+    .auth-page {
+        padding: 16px;
+    }
 }
