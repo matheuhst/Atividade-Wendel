@@ -10,14 +10,35 @@
 </head>
 <body>
     <h1>Vagas abertas</h1>
+    <?php
+    $rotaPainel = match ($tipoUsuario) {
+        'admin' => 'admin',
+        'empresa' => 'empresa',
+        'candidato' => 'candidato',
+        default => null,
+    };
+    ?>
 
     <?php if (empty($tipoUsuario)) : ?>
-        <p>
-            Para se candidatar, entre ou crie uma conta de candidato.
-            <a href="<?= base_url('login') ?>">Entrar</a>
-            <a href="<?= base_url('cadastrar') ?>">Cadastrar</a>
-        </p>
-    <?php endif; ?>
+        <section class="acoes-acesso">
+            <p>Para se candidatar, entre ou crie uma conta de candidato.</p>
+
+        <div class="botoes-acesso">
+            <a class="btn" href="<?= base_url('login') ?>">Entrar</a>
+            <a class="btn botao-cadastro" href="<?= base_url('cadastrar') ?>">
+                Cadastrar
+            </a>
+        </div>
+    </section>
+<?php elseif ($rotaPainel !== null) : ?>
+    <section class="acoes-acesso">
+        <div class="botoes-acesso">
+            <a class="btn" href="<?= base_url($rotaPainel) ?>">
+                Voltar ao meu painel
+            </a>
+        </div>
+    </section>
+<?php endif; ?>
 
     <?php if (empty($vagas)) : ?>
         <p>Não há vagas abertas no momento.</p>
