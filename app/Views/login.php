@@ -8,7 +8,10 @@
     <link rel="stylesheet" href="<?php echo base_url('style.css') ?>">
 </head>
 
-<body class="auth-page">
+<body class="auth-page pagina-login">
+    <a class="link-inicio" href="<?= base_url('/') ?>">
+        Voltar para a página inicial
+    </a>
     <main class="auth-card">
         <header class="auth-header">
             <h1>Entrar</h1>

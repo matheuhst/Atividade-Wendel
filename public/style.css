@@ -354,3 +354,38 @@ hr {
         padding: 16px;
     }
 }
+.pagina-login {
+    position: relative;
+    padding-top: 80px;
+}
+
+.pagina-login .link-inicio {
+    position: absolute;
+    top: 24px;
+    left: var(--espacamento-lateral);
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid var(--cor-pedra);
+    border-radius: 8px;
+    color: var(--cor-texto);
+    background: var(--cor-cartao);
+    text-decoration: none;
+}
+
+.pagina-login .link-inicio:hover {
+    border-color: var(--cor-vinho);
+    color: var(--cor-vinho);
+}
+
+@media (max-width: 640px) {
+    .pagina-login {
+        padding: 72px 16px 16px;
+    }
+
+    .pagina-login .link-inicio {
+        top: 16px;
+        left: 16px;
+    }
+}
