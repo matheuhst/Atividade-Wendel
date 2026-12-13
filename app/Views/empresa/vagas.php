@@ -8,6 +8,9 @@
 </head>
 <body>
     <h1>Minhas vagas</h1>
+    <p>
+    <a href="<?= base_url('empresa/vagas/inserir') ?>">Cadastrar nova vaga</a>
+    </p>
 
     <!-- Exibe uma mensagem temporária enviada pelo Controller. -->
     <?php $msg = service('session')->getFlashdata('msg'); ?>
@@ -28,6 +31,7 @@
                     <th>Descrição</th>
                     <th>Salário</th>
                     <th>Status</th>
+                    <th>Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -46,6 +50,16 @@
                             <?php endif; ?>
                         </td>
                         <td><?= esc($vaga->status) ?></td>
+                        <td>
+                            <a href="<?= base_url('empresa/vagas/editar/' . $vaga->id) ?>">Editar</a>
+                            <form
+                                action="<?= base_url('empresa/vagas/excluir/' . $vaga->id) ?>"
+                                method="post"
+                            > 
+                            <?= csrf_field() ?>
+                            <button type="submit">Excluir</button>
+                            </form>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
