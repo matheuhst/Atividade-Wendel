@@ -12,7 +12,11 @@
     <h2>Gerenciamento</h2>
 
     <ul>
-        <li>Gerenciar vagas</li>
+        <li>
+            <a href="<?php echo base_url('empresa/vagas') ?>">
+                 Gerenciar Vagas
+            </a>    
+        </li>
         <li>
             <a href="<?php echo base_url('empresa/candidaturas') ?>">
                 Gerenciar candidaturas
