@@ -30,3 +30,4 @@ $routes->get('/empresa/vagas','Empresa\Vagas::mostra_somente_vagas_da_empresa_ca
 $routes->match(['get', 'post'],'/empresa/vagas/inserir','Empresa\Vagas::formDaVaga_e_publicacaoDaVaga',['filter' => ['auth:empresa', 'csrf']]);
 $routes->match(['get', 'post'],'/empresa/vagas/editar/(:num)','Empresa\Vagas::editar_vaga_postada/$1',['filter' => ['auth:empresa', 'csrf']]);
 $routes->post('/empresa/vagas/excluir/(:num)','Empresa\Vagas::excluir_vaga_se_nao_tiver_nenhuma_candidatura/$1',['filter' => ['auth:empresa', 'csrf']]);
+$routes->post('/empresa/candidaturas/status/(:num)','Empresa\Candidaturas::alterarStatus/$1',['filter' => ['auth:empresa', 'csrf']]);

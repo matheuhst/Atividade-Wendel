@@ -6,6 +6,10 @@ class Home extends BaseController
 {
     public function index(): string
     {
-        return view('welcome_message');
+        $vagaModel = model('VagaModel');
+        $dados['vagas'] = $vagaModel
+            ->where('status', 'Aberta')
+            ->findAll();
+        return view('vagas_publicas', $dados);
     }
 }
