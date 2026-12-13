@@ -1,61 +1,32 @@
-# CLTinder - Sistema de Vagas de Emprego
+# CodeIgniter 4 Application Starter
 
-# ACESSAR O PAINEL ADMINISTRATIVO: 
-usuário: admin // senha: admin
-Como está mostrado mais abaixo.
+## What is CodeIgniter?
 
-## Sobre o projeto
+CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
+More information can be found at the [official site](https://codeigniter.com).
 
-Sistema web desenvolvido em PHP utilizando o framework
-CodeIgniter 4, com o objetivo de permitir a publicação
-de vagas de emprego e o gerenciamento de candidaturas.
+This repository holds a composer-installable app starter.
+It has been built from the
+[development repository](https://github.com/codeigniter4/CodeIgniter4).
 
-## Tecnologias utilizadas
+More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
 
-- PHP
-- CodeIgniter 4
-- MySQL
-- HTML
-- CSS
-- Composer
-- CI4Auth
-- WampServer
+You can read the [user guide](https://codeigniter.com/user_guide/)
+corresponding to the latest version of the framework.
 
-## Banco de dados
+## Installation & updates
 
-Nome do banco: vagas_emprego
+`composer create-project codeigniter4/appstarter` then `composer update` whenever
+there is a new release of the framework.
 
-O banco de dados possui cinco tabelas:
+When updating, check the release notes to see if there are any changes you might need to apply
+to your `app` folder. The affected files can be copied or merged from
+`vendor/codeigniter4/framework/app`.
 
-- usuarios
-- empresas
-- candidatos
-- vagas
-- candidaturas
+## Setup
 
-## Perfis de acesso
-
-### Administrador
-
-- Gerenciar o cadastro de empresas.
-- Criar contas de acesso para empresas.
-- Gerenciar o cadastro de candidatos.
-- Consultar candidaturas.
-
-### Empresa
-
-- Visualizar seus dados cadastrais.
-- Publicar e gerenciar suas próprias vagas.
-- Consultar candidaturas recebidas.
-- Aprovar ou rejeitar candidaturas.
-
-### Candidato
-
-- Realizar seu próprio cadastro.
-- Visualizar seus dados cadastrais.
-- Consultar vagas disponíveis.
-- Solicitar candidaturas.
-- Acompanhar o status de suas candidaturas.
+Copy `env` to `.env` and tailor for your app, specifically the baseURL
+and any database settings.
 
 ## Configuração do projeto
 
