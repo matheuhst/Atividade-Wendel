@@ -23,7 +23,7 @@
 
             <h1>Painel Administrativo</h1>
 
-            <p>Gerenciamento de anúncios de vagas de emprego.</p>
+            <p>Gerenciamento de usuários e candidaturas.</p>
 
             <hr>
 
@@ -32,9 +32,7 @@
             <ul>
                 <li><a href="<?php echo base_url('admin/empresas') ?>">Empresas</a></li>
                 <li><a href="<?php echo base_url('admin/candidatos') ?>">Candidatos</a></li>
-                <li><a href="<?php echo base_url('admin/candidaturas') ?>">Candidaturas</a></li>
-                <li>Vagas</li>
-            </ul>
+                <li><a href="<?php echo base_url('admin/candidaturas') ?>">Candidaturas</a></li>            </ul>
         </section>
     </main>
 </body>
