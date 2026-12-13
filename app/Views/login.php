@@ -49,6 +49,7 @@
         </form>
 
         <footer class="auth-footer">
+            <p>É uma empresa? <a href="<?php echo base_url('cadastrar/empresa') ?>">Cadastre sua empresa</a></p>
             <p>Não possui conta? <a href="<?php echo base_url('cadastrar') ?>">Cadastre-se</a></p>
         </footer>
     </main>

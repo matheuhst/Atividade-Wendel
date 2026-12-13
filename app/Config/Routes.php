@@ -6,6 +6,7 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Home::index');
 
 $routes->match(['get', 'post'], '/cadastrar', 'Login::cadastrar');
+$routes->match(['get', 'post'],'/cadastrar/empresa','Login::cadastrarEmpresa',['filter' => 'csrf']);
 $routes->match(['get', 'post'], '/login', 'Login::index');
 $routes->get('/logout', 'Login::logout');
 $routes->get('/admin', 'Admin\Home::index', ['filter' => 'auth:admin']);
