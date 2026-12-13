@@ -99,5 +99,36 @@ class Vagas extends BaseController{
         }
         return view('empresa/vagas_form', $dados);
     }
-    
+
+    public function excluir_vaga_se_nao_tiver_nenhuma_candidatura($id){
+        $empresa = $this->empresa_atualmente_logada();
+        if(!$empresa){
+            return redirect()->to('empresa');
+        }
+        $vagaModel = model('VagaModel');
+        $vaga = $vagaModel
+            ->where('id', $id)
+            ->where('id_empresa', $empres->id)
+            ->first();
+        if(!$vaga) {
+            return redirect()->to('empresa/vagas')
+                ->with('msg', 'Achei vaga sua não KKKKKKKK');
+        }
+        $candidaturaModel = model('CandidaturaModel');
+        $temCandidaturaNaVaga = $candidaturaModel
+            ->where('id_vaga', $id)
+            ->countAllResults() > 0;
+        if($temCandidaturaNaVaga){
+            return redirect()->to('empresa/vagas')
+                ->with('msg', 'Tem candidatura ze, como vai excluir assim? tststs');
+        }
+        if($vagaModel->delete($id)){
+            return redirect()->to('empresa/vagas')
+                ->with('msg', 'Ja era a vaga, empresa pobre');
+        }
+        return redirect()->to('empresa/vagas')
+            ->with('msg', 'Não deu não KKKKKKKKKKK.');
+
+    }
+
 }
