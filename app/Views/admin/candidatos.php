@@ -41,7 +41,8 @@
                         <a href="<?php echo base_url('admin/candidatos/editar/' . $candidato->id) ?>">Editar</a>
 
                         <form method="POST" action="<?php echo base_url('admin/candidatos/excluir/' . $candidato->id) ?>">
-                            <button type="submit">Excluir</button>
+                        <?php echo csrf_field() ?>    
+                        <button type="submit">Excluir</button>
                         </form>
                     </td>
                 </tr>

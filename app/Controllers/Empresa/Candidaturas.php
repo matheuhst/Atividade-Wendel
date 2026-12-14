@@ -26,8 +26,8 @@ class Candidaturas extends BaseController
         }
 
         $dados['candidaturas'] = $candidaturaModel
-            ->select('candidaturas.*, candidatos.nome as candidato, vagas.titulo as vaga')
-            ->join('candidatos', 'candidatos.id = candidaturas.id_candidato')
+            ->select("candidaturas.*, COALESCE(candidatos.nome, 'Candidato removido') AS candidato, vagas.titulo AS vaga", false)
+            ->join('candidatos', 'candidatos.id = candidaturas.id_candidato', 'left')
             ->join('vagas', 'vagas.id = candidaturas.id_vaga')
             ->where('vagas.id_empresa', $empresa->id)
             ->findAll();
@@ -63,12 +63,14 @@ class Candidaturas extends BaseController
 
         $status = $this->request->getPost('status');
 
-        if ($candidatura) {
-            if ($status === 'Aprovada' || $status === 'Rejeitada') {
-                $candidaturaModel->update($id, [
-                    'status' => $status
-                ]);
-            }
+        if (
+            $candidatura
+            && $candidatura->id_candidato !== null
+            && ($status === 'Aprovada' || $status === 'Rejeitada')
+        ) {
+            $candidaturaModel->update($id, [
+                'status' => $status
+            ]);
         }
 
         return redirect()->to('empresa/candidaturas');

@@ -32,7 +32,9 @@
             <ul>
                 <li><a href="<?php echo base_url('admin/empresas') ?>">Empresas</a></li>
                 <li><a href="<?php echo base_url('admin/candidatos') ?>">Candidatos</a></li>
-                <li><a href="<?php echo base_url('admin/candidaturas') ?>">Candidaturas</a></li>            </ul>
+                <li><a href="<?php echo base_url('admin/candidaturas') ?>">Candidaturas</a></li>
+                <li><a href="<?php echo base_url('admin/usuarios') ?>">Usuários</a></li>            
+            </ul>
         </section>
     </main>
 </body>
