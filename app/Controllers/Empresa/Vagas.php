@@ -100,35 +100,51 @@ class Vagas extends BaseController{
         return view('empresa/vagas_form', $dados);
     }
 
-    public function excluir_vaga_se_nao_tiver_nenhuma_candidatura($id){
+    public function excluir_vaga_preservando_candidaturas($id)
+    {
         $empresa = $this->empresa_atualmente_logada();
-        if(!$empresa){
+
+        if (!$empresa) {
             return redirect()->to('empresa');
         }
+
         $vagaModel = model('VagaModel');
         $vaga = $vagaModel
             ->where('id', $id)
             ->where('id_empresa', $empresa->id)
             ->first();
-        if(!$vaga) {
+
+        if (!$vaga) {
             return redirect()->to('empresa/vagas')
-                ->with('msg', 'Achei vaga sua não KKKKKKKK');
+                ->with('msg', 'Vaga não encontrada.');
         }
-        $candidaturaModel = model('CandidaturaModel');
-        $temCandidaturaNaVaga = $candidaturaModel
+
+        $db = \Config\Database::connect();
+
+        if (!$db->transBegin()) {
+            return redirect()->to('empresa/vagas')
+                ->with('msg', 'Não foi possível iniciar a exclusão da vaga.');
+        }
+
+        $candidaturasAtualizadas = $db->table('candidaturas')
             ->where('id_vaga', $id)
-            ->countAllResults() > 0;
-        if($temCandidaturaNaVaga){
+            ->where('status !=', 'Aprovada')
+            ->update(['status' => 'Rejeitada']);
+
+        $vagaExcluida = $candidaturasAtualizadas && $vagaModel->delete($id);
+        if (!$vagaExcluida || !$db->transStatus()) {
+            $db->transRollback();
+
             return redirect()->to('empresa/vagas')
-                ->with('msg', 'Tem candidatura ze, como vai excluir assim? tststs');
+                ->with('msg', 'Não foi possível excluir a vaga; nenhuma alteração foi confirmada.');
         }
-        if($vagaModel->delete($id)){
+        if (!$db->transCommit()) {
+            $db->transRollback();
             return redirect()->to('empresa/vagas')
-                ->with('msg', 'Ja era a vaga, empresa pobre');
+                ->with('msg', 'Não foi possível confirmar a exclusão.');
         }
         return redirect()->to('empresa/vagas')
-            ->with('msg', 'Não deu não KKKKKKKKKKK.');
-
+            ->with('msg', 'Vaga excluída; candidaturas preservadas e candidaturas aprovadas mantidas.');
     }
 
 }
