@@ -17,7 +17,7 @@ $routes->post('/admin/empresas/excluir/(:num)', 'Admin\Empresas::excluir/$1', ['
 $routes->get('/admin/candidatos', 'Admin\Candidatos::index', ['filter' => 'auth:admin']);
 $routes->match(['get', 'post'], '/admin/candidatos/inserir', 'Admin\Candidatos::inserir', ['filter' => 'auth:admin']);
 $routes->match(['get', 'post'], '/admin/candidatos/editar/(:num)', 'Admin\Candidatos::editar/$1', ['filter' => 'auth:admin']);
-$routes->post('/admin/candidatos/excluir/(:num)', 'Admin\Candidatos::excluir/$1', ['filter' => 'auth:admin']);
+$routes->post('/admin/candidatos/excluir/(:num)', 'Admin\Candidatos::excluir/$1', ['filter' => ['auth:admin', 'csrf']]);
 $routes->get('/admin/candidaturas', 'Admin\Candidaturas::index', ['filter' => 'auth:admin']);
 $routes->match(['get', 'post'], '/admin/candidaturas/inserir', 'Admin\Candidaturas::inserir', ['filter' => 'auth:admin']);
 $routes->match(['get', 'post'], '/admin/candidaturas/editar/(:num)', 'Admin\Candidaturas::editar/$1', ['filter' => 'auth:admin']);

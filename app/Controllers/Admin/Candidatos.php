@@ -58,22 +58,23 @@ class Candidatos extends BaseController
         return view('admin/candidatos_form', $dados);
     }
 
+
     public function excluir($id)
     {
         $candidatoModel = model('CandidatoModel');
         $candidato = $candidatoModel->find($id);
 
         if (!$candidato) {
-            return redirect()->to('admin/candidatos');
-        }
-
-        if (!empty($candidato->id_usuario)) {
             return redirect()->to('admin/candidatos')
-                ->with('msg', 'Este candidato possui uma conta vinculada e não pode ser excluído.');
+                ->with('msg', 'Candidato não encontrado.');
         }
 
-        $candidatoModel->delete($id);
+        if (!$candidatoModel->delete($id)) {
+            return redirect()->to('admin/candidatos')
+                ->with('msg', 'Não foi possível excluir o perfil do candidato.');
+        }
 
-        return redirect()->to('admin/candidatos');
+        return redirect()->to('admin/candidatos')
+            ->with('msg', 'Perfil excluído. A conta e o histórico de candidaturas foram preservados.');
     }
 }

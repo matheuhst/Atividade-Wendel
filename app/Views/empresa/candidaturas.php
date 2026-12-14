@@ -27,19 +27,21 @@
                 <td><?php echo esc($candidatura->status) ?></td>
 
                 <td>
-                    <form method="post" action="<?php echo base_url('empresa/candidaturas/status/'.$candidatura->id) ?>">
+                    <?php if ($candidatura->id_candidato !== null) { ?>
+                        <form method="post" action="<?php echo base_url('empresa/candidaturas/status/' . $candidatura->id) ?>">
+                            <?php echo csrf_field() ?>
 
-                        <?php echo csrf_field() ?>
+                            <button type="submit" name="status" value="Aprovada">
+                                Aprovar
+                            </button>
 
-                        <button type="submit" name="status" value="Aprovada">
-                            Aprovar
-                        </button>
-
-                        <button type="submit" name="status" value="Rejeitada">
-                            Rejeitar
-                        </button>
-
-                    </form>
+                            <button type="submit" name="status" value="Rejeitada">
+                                Rejeitar
+                            </button>
+                        </form>
+                    <?php } else { ?>
+                        <span>Ações indisponíveis</span>
+                    <?php } ?>
                 </td>
             </tr>
 
